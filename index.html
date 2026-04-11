@@ -3,45 +3,264 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kafe Menü</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Asmaaltı Kafe | Dijital Menü</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Kısmı aynı kalıyor, sadece görsel uyum için birkaç ekleme yapılabilir */
+        :root {
+            --primary-green: #2d5a27;
+            --accent-brown: #5d4037;
+            --bg-cream: #fdfaf5;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-cream);
+            margin: 0;
+            padding: 0;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        .hero {
+            background-color: var(--primary-green);
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1596200234208-a0b27b99c85d?q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin: 10px 0 0;
+        }
+
+        .category-nav {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .category-nav a {
+            text-decoration: none;
+            color: var(--primary-green);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: #eef5ee;
+            transition: background 0.3s;
+        }
+
+        .category-nav a:hover {
+            background: #d4e8d4;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .category-title {
+            color: var(--accent-brown);
+            text-align: center;
+            font-size: 1.6rem;
+            margin: 50px 0 25px;
+            border-bottom: 2px solid var(--primary-green);
+            padding-bottom: 10px;
+        }
+
+        .menu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .menu-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            border: 1px solid #f0f0f0;
+            transition: transform 0.2s;
+        }
+
+        .menu-card:active {
+            transform: scale(0.98);
+        }
+
+        .menu-info h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--primary-green);
+        }
+
+        .menu-info p {
+            margin: 5px 0 0;
+            font-size: 0.9rem;
+            color: #777;
+            line-height: 1.4;
+        }
+
+        .menu-price {
+            font-weight: 700;
+            color: var(--accent-brown);
+            background: #fdf2e9;
+            padding: 8px 15px;
+            border-radius: 10px;
+            white-space: nowrap;
+            margin-left: 15px;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background: #fff;
+            margin-top: 60px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <h1>Asmaaltı Kafemize Hoş Geldiniz</h1>
-        <p>Taze Lezzetler, Sıcak Sohbetler</p>
+
+    <header class="hero">
+        <h1>Asmaaltı Kafe</h1>
+        <p>🌿 Gölgenin Serinliği, Lezzetin Sıcaklığı 🌿</p>
     </header>
 
-    <main id="menu">
-        <section class="category">
-            <h2>İçecekler (Getränke)</h2>
-            <div class="item">
-                <span>Türk Kahvesi</span>
-                <span class="price">90 TL</span>
+    <nav class="category-nav">
+        <a href="#kahve">☕ Kahveler</a> <a href="#sicak">🔥 Sıcak</a>
+        <a href="#soguk">❄️ Soğuk</a>
+        <a href="#tatli">🍮 Tatlı</a>
+        <a href="#kurabiye">🍪 Kurabiye</a>
+    </nav>
+
+    <div class="container">
+
+        <section id="kahve">
+            <h2 class="category-title">Dünya Kahveleri ☕</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="menu-info"><h3>Americano</h3><p>Espresso'nun sıcak su ile yumuşatılmış hali</p></div>
+                    <div class="menu-price">-- ₺</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info"><h3>Caffè Latte</h3><p>Espresso ve buharda ısıtılmış yumuşak süt</p></div>
+                    <div class="menu-price">-- ₺</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info"><h3>Ice Latte ❄️</h3><p>Bol buzlu ve ferahlatıcı sütlü kahve</p></div>
+                    <div class="menu-price">-- ₺</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info"><h3>Cappuccino</h3><p>Bol süt köpüğü ile klasik İtalyan lezzeti</p></div>
+                    <div class="menu-price">-- ₺</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info"><h3>Espresso</h3><p>Yoğun ve gövdeli (Single / Double)</p></div>
+                    <div class="menu-price">-- ₺</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info"><h3>Flat White</h3><p>Daha yoğun kahve tadı ve pürüzsüz süt</p></div>
+                    <div class="menu-price">-- ₺</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info"><h3>Caramel Macchiato</h3><p>Vanilya şurubu, süt ve karamel sosu</p></div>
+                    <div class="menu-price">-- ₺</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info"><h3>Affogato</h3><p>Vanilyalı dondurma üzerine sıcak espresso</p></div>
+                    <div class="menu-price">-- ₺</div>
+                </div>
             </div>
-            <div class="item">
-                <span>Çay</span>
-                <span class="price">15 TL</span>
-            </div>
-            <div class="item">
-                <span>salep</span>
-                <span class="price">90 TL</span>
-                <div class="item">
-                <span>Su</span>
-                <span class="price">15 TL</span>
         </section>
 
-        <section class="category">
-            <h2>Tatlılar </h2>
-            <div class="item">
-                <span>sütlaç</span>
-                <span class="price">80 TL</span>
+        <section id="sicak">
+            <h2 class="category-title">Geleneksel Sıcaklar 🔥</h2>
+            <div class="menu-grid">
+                <div class="menu-card"><div class="menu-info"><h3>Türk Kahvesi</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Menengiç Kahvesi</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Dibek Kahvesi</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Osmanlı Kahvesi</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Sütlü Kahve</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Salep</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Sıcak Çikolata</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Çay</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Kış Çayı / Ada Çayı / Ihlamur</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Karadut / Kuşburnu / Tarçın</h3></div><div class="menu-price">-- ₺</div></div>
             </div>
         </section>
-    </main>
+
+        <section id="soguk">
+            <h2 class="category-title">Buz Gibi Soğuklar ❄️</h2>
+            <div class="menu-grid">
+                <div class="menu-card"><div class="menu-info"><h3>Ev Yapımı Limonata 🍋</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Soğuk Karadut</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Atom Meyve Suyu</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Kola / Fanta / Soğuk Çay</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Cappy Meyve Suyu</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Sade Soda</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>Meyveli Soda Çeşitleri</h3>
+                        <p>Elmalı, Mandalinalı, Ananaslı, Karpuz-Çilek, Limonlu, Orman Meyveli, Karadut</p>
+                    </div>
+                    <div class="menu-price">-- ₺</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tatli">
+            <h2 class="category-title">Sütlü Tatlılar 🍮</h2>
+            <div class="menu-grid">
+                <div class="menu-card"><div class="menu-info"><h3>Fırın Sütlaç</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Triliçe</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Magnolya</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Tiramisu</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Cheesecake</h3></div><div class="menu-price">-- ₺</div></div>
+            </div>
+        </section>
+
+        <section id="kurabiye">
+            <h2 class="category-title">Kurabiye Çeşitleri 🍪</h2>
+            <div class="menu-grid">
+                <div class="menu-card"><div class="menu-info"><h3>Elmalı Kurabiye</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Atom Kurabiye</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Kakaolu Kurabiye</h3></div><div class="menu-price">-- ₺</div></div>
+                <div class="menu-card"><div class="menu-info"><h3>Tahinli Kurabiye</h3></div><div class="menu-price">-- ₺</div></div>
+            </div>
+        </section>
+
+    </div>
 
     <footer>
-        
+        <p>Asmaaltı Kafe © 2026 - Her Şey Gönlünüzce Olsun!</p>
     </footer>
+
 </body>
 </html>
